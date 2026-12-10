@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<!-- 다크모드 보정: Gmail·Outlook(Windows)는 이 블록을 무시하므로, 없어도 읽히게 만드는 것이 먼저입니다. -->
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>뉴스레터 제목</title>
+<!--[if mso]>
+<style>
+  /* Outlook(Windows) Word 엔진 보정. 필요한 것만 남기세요. */
+  body, table, td, p, a { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif !important; }
+</style>
+<![endif]-->
+<style>
+  /* 핵심 스타일은 전부 인라인에 있습니다. 이 블록은 모바일·다크모드 보정용입니다. */
+  @media screen and (max-width: 620px) {
+    .wrap { width: 100% !important; }
+    .pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .h1 { font-size: 22px !important; line-height: 1.4 !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg-page { background: #1b1b1b !important; }
+    .bg-card { background: #242424 !important; }
+    .txt { color: #e8e8e8 !important; }
+    .txt-muted { color: #b4b4b4 !important; }
+    .line { border-color: #3a3a3a !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background:#f7f7f7;" class="bg-page">
+
+<!-- 프리헤더: 받은편지함 미리보기 문장. 본문 첫 문장을 그대로 반복하지 마세요. -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f7f7f7; opacity:0;">
+  이번 호에서 확인할 내용을 한 문장으로 적습니다. 제목에 담지 못한 날짜·대상이면 더 좋습니다.
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f7f7;" class="bg-page">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+             style="width:600px; max-width:600px; background:#ffffff;" class="wrap bg-card">
+
+        <!-- 헤더 -->
+        <tr>
+          <td style="padding:28px 32px 8px 32px;" class="pad">
+            <a href="https://example.com" style="text-decoration:none;">
+              <!-- 로고: 투명 PNG + 밝은 배경 박스. 어두운 배경에서도 보이게 하려면 흰 배경을 깔아 둡니다. -->
+              <img src="https://example.com/logo.png" width="120" height="28" alt="이지센더"
+                   style="display:block; border:0; background:#ffffff; padding:6px 8px;">
+            </a>
+          </td>
+        </tr>
+
+        <!-- 본문 -->
+        <tr>
+          <td style="padding:16px 32px 0 32px; font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Nanum Gothic',sans-serif; font-size:20px; line-height:1.4; font-weight:700; color:#1a1a1a;" class="pad h1 txt">
+            이번 호의 제목
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px 32px 0 32px; font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Nanum Gothic',sans-serif; font-size:15px; line-height:1.7; color:#555555;" class="pad txt-muted">
+            이번 호에서 다루는 내용을 두세 문장으로 요약합니다.
+          </td>
+        </tr>
+
+        <!-- 이미지: width/height 속성 + alt 필수 -->
+        <tr>
+          <td style="padding:20px 32px 0 32px;" class="pad">
+            <img src="https://example.com/hero.jpg" width="536" height="268" alt="이번 호 대표 이미지 설명"
+                 style="display:block; width:100%; max-width:536px; height:auto; border:0;">
+          </td>
+        </tr>
+
+        <!-- 본문 문단 -->
+        <tr>
+          <td style="padding:24px 32px 0 32px; font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Nanum Gothic',sans-serif; font-size:16px; line-height:1.7; color:#222222;" class="pad txt">
+            <p style="margin:0 0 16px 0;">본문 문단입니다. 글자를 이미지에 구워 넣지 말고 실제 텍스트로 적습니다.</p>
+            <p style="margin:0;">두 번째 문단입니다. 이미지가 차단되어도 내용이 이해되어야 합니다.</p>
+          </td>
+        </tr>
+
+        <!-- 버튼: td 에 배경색, a 에 인라인 스타일 (Outlook 은 a 의 padding 을 무시합니다) -->
+        <tr>
+          <td style="padding:28px 32px 0 32px;" class="pad">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#1f6feb" style="background:#1f6feb; border:1px solid #1f6feb;">
+                  <a href="https://example.com/demo"
+                     style="display:inline-block; padding:14px 28px; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:16px; line-height:1.2; font-weight:700; color:#ffffff; text-decoration:none;">
+                    버튼 문구
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- 트래킹 픽셀: 클리핑으로 잘리지 않도록 본문 위쪽에 둡니다 -->
+        <tr>
+          <td style="padding:0; font-size:0; line-height:0;">
+            <img src="https://example.com/open.gif?u=9f3c1a7d" width="1" height="1" alt=""
+                 style="display:block; border:0; width:1px; height:1px;">
+          </td>
+        </tr>
+
+        <!-- 구분선 -->
+        <tr>
+          <td style="padding:36px 32px 0 32px;" class="pad">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #e5e5e5; font-size:0; line-height:0;" class="line">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- 푸터: 수신거부 링크는 눈에 보이게, 전송자 정보와 함께 -->
+        <tr>
+          <td style="padding:20px 32px 36px 32px; font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif; font-size:12px; line-height:1.7; color:#777777;" class="pad txt-muted">
+            <p style="margin:0 0 8px 0;">이 메일은 수신에 동의한 분께 보냈습니다.</p>
+            <p style="margin:0 0 8px 0;">
+              <a href="https://example.com/u/9f3c1a7d" style="color:#555555; text-decoration:underline;" class="txt">수신거부</a>
+              &nbsp;|&nbsp;
+              <a href="https://example.com/preferences?u=9f3c1a7d" style="color:#555555; text-decoration:underline;" class="txt">수신 설정</a>
+              &nbsp;|&nbsp;
+              <a href="https://example.com/privacy" style="color:#555555; text-decoration:underline;" class="txt">개인정보처리방침</a>
+            </p>
+            <p style="margin:0;">이지오퍼 | 대표 안성훈 | 경기도 남양주시 별내동 826-8<br>고객센터 070-0000-0000 | help@example.com</p>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

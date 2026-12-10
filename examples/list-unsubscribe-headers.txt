@@ -1,0 +1,96 @@
+List-Unsubscribe / List-Unsubscribe-Post 헤더 샘플
+================================================================
+한국어 뉴스레터 발송 전에 복사해서 쓰는 헤더 모음입니다.
+RFC 2369(List-Unsubscribe) + RFC 8058(원클릭) 기준입니다.
+
+주의
+- example.com, 9f3c1a7d 는 예시입니다. 자기 도메인과 수신자별 토큰으로 바꾸세요.
+- 두 헤더는 반드시 함께 넣습니다. List-Unsubscribe-Post 만 있으면 동작하지 않습니다.
+- 한 줄이 998자를 넘지 않게 합니다(RFC 5322). 길면 아래 3번처럼 접어 넣으세요.
+- 헤더 값은 7비트 ASCII 로 유지합니다. 토큰에 한글을 쓰지 마세요.
+
+
+1) 기본형 (권장) — https 먼저, mailto 보조
+----------------------------------------------------------------
+List-Unsubscribe: <https://example.com/u/9f3c1a7d>, <mailto:unsub@example.com?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+  · Gmail 은 https URI + List-Unsubscribe-Post 조합을 원클릭으로 인정합니다.
+  · mailto 는 헤더를 해석하지 못하는 클라이언트를 위한 보조 수단입니다.
+
+
+2) https 만 쓰는 경우
+----------------------------------------------------------------
+List-Unsubscribe: <https://example.com/u/9f3c1a7d>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+  · 가장 단순하고 요건을 확실히 만족합니다.
+  · 단, 메일 앱의 "수신거부" 메뉴가 mailto 를 우선하는 경우가 있어
+    mailto 를 함께 두는 편이 사용자 경험이 좋습니다.
+
+
+3) 여러 URI 를 접어 넣는 경우 (한 줄 998자 제한)
+----------------------------------------------------------------
+List-Unsubscribe: <https://example.com/u/9f3c1a7d>,
+ <mailto:unsub@example.com?subject=unsubscribe>,
+ <mailto:unsub@example.com?subject=unsubscribe-newsletter>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+  · 두 번째 줄은 공백 한 칸으로 시작합니다(folding).
+  · 이메일 라이브러리가 자동으로 접어 주는 경우가 많으니, 직접 MIME 을
+    조립할 때만 신경 쓰면 됩니다.
+
+
+4) 쓰지 말아야 하는 형태
+----------------------------------------------------------------
+  × List-Unsubscribe: <mailto:unsub@example.com>
+      → mailto 만으로는 Gmail 원클릭 요건을 충족하지 못합니다.
+
+  × List-Unsubscribe: <https://example.com/unsubscribe?email=user@example.com>
+      → 주소가 평문으로 노출되고, 제3자가 남의 주소를 수신거부시킬 수 있습니다.
+        반드시 추측 불가능한 토큰을 쓰세요.
+
+  × List-Unsubscribe: <https://example.com/unsubscribe>
+      → 수신자를 구분할 수 없습니다.
+
+  × List-Unsubscribe-Post: One-Click
+      → 값은 정확히 "List-Unsubscribe=One-Click" 입니다.
+
+
+5) 헤더가 가리키는 엔드포인트가 받아야 하는 요청
+----------------------------------------------------------------
+POST /u/9f3c1a7d HTTP/1.1
+Host: example.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 26
+
+List-Unsubscribe=One-Click
+
+  · 로그인·확인 페이지 없이 즉시 처리하고 2xx 로 응답합니다.
+  · 같은 요청이 반복되어도 같은 결과여야 합니다(멱등).
+  · GET 은 사람이 브라우저로 열었을 때의 안내 페이지로 둡니다.
+
+
+6) 동작 확인
+----------------------------------------------------------------
+curl -i -X POST https://example.com/u/9f3c1a7d \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "List-Unsubscribe=One-Click"
+
+  기대: HTTP/2 200 (또는 202/204), 그리고 명단에서 실제로 제외됨
+
+
+7) 발송 라이브러리별로 넣는 위치
+----------------------------------------------------------------
+  · Python smtplib / email: msg["List-Unsubscribe"] = "..."; msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+  · Node nodemailer: headers: { "List-Unsubscribe": "...", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+  · Amazon SES(SendEmail/SendRawEmail): Raw 로 보낼 때 헤더를 직접 추가
+    (SendEmail 의 템플릿 API 는 임의 헤더를 지원하지 않는 버전이 있으니 확인)
+  · 발송 대행 서비스: 헤더 자동 삽입 옵션이 있는지 먼저 확인
+
+
+참고
+- RFC 2369: https://www.rfc-editor.org/rfc/rfc2369
+- RFC 8058: https://www.rfc-editor.org/rfc/rfc8058
+- Gmail 발신자 가이드라인: https://support.google.com/mail/answer/81126?hl=ko
+- Yahoo 발신자 요건: https://senders.yahooinc.com/best-practices/
